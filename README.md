@@ -6,7 +6,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Microsoft SQL Server](https://img.shields.io/badge/MS%20SQL%20Server-2022-CC292B?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/sql-server)
-[![Google Gemini AI](https://img.shields.io/badge/Google%20Gemini-1.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
+[![Google Gemini AI](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
 [![Leaflet GIS](https://img.shields.io/badge/Leaflet-GIS%20Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![CyberShield](https://img.shields.io/badge/Security-OWASP%20Hardened-8A2BE2?style=for-the-badge&logo=shield&logoColor=white)](#-defense-in-depth-security-architecture)
 [![Blockchain Ledger](https://img.shields.io/badge/Ledger-SHA--256%20Immutable-F7931A?style=for-the-badge&logo=blockchain.com&logoColor=white)](#-tamper-evident-blockchain-audit-ledger)
@@ -49,7 +49,7 @@ Municipal governance in fast-growing urban centers faces significant operational
 
 | Traditional Grievance Bottleneck | How CivicSense™ Solves It |
 | :--- | :--- |
-| **Bureaucratic Friction**: Citizens must manually categorize issues into complex departments (e.g., MCC vs. MESCOM vs. Water Board). | **Zero-Config AI Dispatch**: Google Gemini 1.5 Flash vision model parses image pixels to classify departments, assess hazard severities, and generate descriptions automatically. |
+| **Bureaucratic Friction**: Citizens must manually categorize issues into complex departments (e.g., MCC vs. MESCOM vs. Water Board). | **Zero-Config AI Dispatch**: Google Gemini 2.5 Flash vision model parses image pixels to classify departments, assess hazard severities, and generate descriptions automatically. |
 | **Location Imprecision**: Text-based address descriptions ("near the bakery") cause delayed emergency dispatches and wasted fuel. | **EXIF Telemetry & OSM Reverse Geocoding**: GPS decimal coordinates are extracted straight from raw image bytes and reverse-geocoded to street-level fidelity without human intervention. |
 | **Ticket Spam & Fragmented Reports**: 20 citizens reporting the same pothole create 20 disconnected tickets. | **Spatial Haversine Clustering**: Reports within a 100-meter radius of the same category are merged into a unified master ticket with aggregated community upvotes. |
 | **Accountability Deficit**: Status updates ("Resolved") often lack proof, breeding civic cynicism. | **Proof-of-Work Verification + Blockchain Ledger**: Requires photographic "After" evidence and seals all state transitions into an append-only SHA-256 cryptographic audit chain. |
@@ -59,7 +59,7 @@ Municipal governance in fast-growing urban centers faces significant operational
 ## ⚡ Key Innovations & Platform Highlights
 
 - 📸 **Single-Tap Grievance Ingestion**: Drop a photo, video, or snapshot; EXIF metadata parser (`exifr`) extracts exact latitude/longitude coordinates instantly.
-- 🧠 **Google Gemini 1.5 Flash Vision AI**: Multimodal reasoning parses street hazards, detects defect dimensions, estimates risk severities, and generates municipal triage summaries.
+- 🧠 **Google Gemini 2.5 Flash Vision AI**: Multimodal reasoning parses street hazards, detects defect dimensions, estimates risk severities, and generates municipal triage summaries.
 - 🗺️ **60-Ward Geofencing Engine**: Hardened alias resolution matrix indexing all 60 electoral wards of Mangaluru Municipal Corporation (Surathkal West to Kasba Bengre).
 - ⛓️ **Cryptographic SHA-256 Audit Trail**: Local immutable blockchain ledger recording every ticket creation, status update, contractor assignment, and resolution hash.
 - 👥 **Multi-Tier Municipal RBAC Matrix**: Dedicated operational workspaces for Super Admins, Ward Corporators, Executive Engineers (EE), Assistant Engineers (AE), Linemen, Health Inspectors, and Empanelled Contractors.
@@ -97,7 +97,7 @@ graph TB
     subgraph ProcessingEngines["Intelligence & Ingestion Engines"]
         EXIFParser["📍 exifr GPS Extraction Pipeline"]
         Nominatim["🌍 OpenStreetMap Nominatim Reverse Geocoder"]
-        GeminiVision["🤖 Google Gemini 1.5 Flash Vision Classifier"]
+        GeminiVision["🤖 Google Gemini 2.5 Flash Vision Classifier"]
         WardMatrix["🏘️ 60-Ward Boundary & Alias Resolver"]
         DuplicateCluster["🔄 Haversine Spatial Duplicate Detector (100m Radius)"]
         BlockchainLedger["⛓️ Immutable SHA-256 Cryptographic Audit Ledger"]
@@ -139,7 +139,7 @@ sequenceDiagram
     participant API as Express API Gateway
     participant EXIF as EXIF Parser Engine
     participant OSM as OSM Reverse Geocoder
-    participant AI as Gemini 1.5 Flash Vision
+    participant AI as Gemini 2.5 Flash Vision
     participant Dup as Duplicate Detection Engine
     participant DB as MS SQL Server & Ledger
 
@@ -148,7 +148,7 @@ sequenceDiagram
     EXIF-->>API: Decimal Coordinates (e.g. 12.8703, 74.8436)
     API->>OSM: Query Nominatim Reverse Geocoding (lat, lon)
     OSM-->>API: Structured Physical Address String
-    API->>AI: Transmit Image Buffer + Context to Gemini 1.5 Flash
+    API->>AI: Transmit Image Buffer + Context to Gemini 2.5 Flash
     Note over AI: Visual Hazard Segmentation<br/>Category Classification<br/>Severity Estimation<br/>Location Type & Size Assessment
     AI-->>API: JSON: { department, category, severity, description, location_type, issue_size }
     API->>Dup: Check Spatial Proximity (Haversine <= 100m) & Category Match

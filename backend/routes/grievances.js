@@ -465,11 +465,11 @@ const getMangaluruWard = (lat, lon, address = '') => {
 
 // Gemini AI Multimodal analysis for grievance photos
 // Model cascade: tries each model in order, skips on quota (429) or not-found (404)
-// Priority: gemini-2.0-flash (active & verified) → gemini-2.0-flash-lite → gemini-1.5-flash
+// Priority: gemini-2.5-flash (current standard) → gemini-2.5-flash-lite → gemini-2.0-flash
 const GEMINI_MODELS = [
-    'gemini-2.0-flash',       // Current stable model
-    'gemini-2.0-flash-lite',  // Lite fallback
-    'gemini-1.5-flash',       // Legacy fallback
+    'gemini-2.5-flash',       // Current standard multimodal model
+    'gemini-2.5-flash-lite',  // Fast lite fallback
+    'gemini-2.0-flash',       // Previous stable fallback
 ];
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));

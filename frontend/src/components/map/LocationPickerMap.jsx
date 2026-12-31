@@ -1,4 +1,3 @@
-import './leaflet-globals';
 import React from 'react';
 import { MapContainer, TileLayer, CircleMarker, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
