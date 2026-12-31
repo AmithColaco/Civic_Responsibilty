@@ -11,16 +11,17 @@
 [![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?style=flat-square&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?style=flat-square&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
 
-[Live Demo](#live-demo) · [Quickstart](#quickstart) · [Architecture](docs/ARCHITECTURE.md) · [API Reference](docs/API.md)
+[Quickstart](#quickstart) · [Screenshots](#screenshots) · [Architecture](docs/ARCHITECTURE.md) · [API Reference](docs/API.md)
 
 </div>
 
 ---
 
-## Live Demo & Screenshots
+## Screenshots
 
-- **Live Demo:** _Add your deployed URL here_ (e.g., `https://civicsense.example.com`)
-- **Screenshots:** _Add screenshots of the 3-step citizen report flow, nearby map, and official dashboard in `docs/screenshots/`._
+| Welcome | Log In | Create Account |
+| :---: | :---: | :---: |
+| ![Welcome](docs/screenshots/welcome.png) | ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) |
 
 ---
 
