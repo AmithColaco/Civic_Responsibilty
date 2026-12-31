@@ -1,179 +1,200 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Toast from '../components/Toast';
+import { Eye, EyeOff, UserPlus } from 'lucide-react';
 import { API_BASE_URL } from '../config';
-import './register.css';
+import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
+import AppNav from '../components/common/AppNav';
+import Card from '../components/ui/Card';
+import Input from '../components/ui/Input';
+import Button from '../components/ui/Button';
 
 const Register = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
+  const { t } = useLanguage();
+  const { showToast } = useToast();
+
+  const [form, setForm] = useState({
     name: '',
     email: '',
+    phone: '',
     password: '',
     confirmPassword: '',
-    phone: '',
   });
-
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-  // Floating side toast notification state config
-  const [toast, setToast] = useState({ message: '', type: '' });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
+  const update = (field) => (e) => setForm((p) => ({ ...p, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
 
-    if (formData.password !== formData.confirmPassword) {
-      setToast({ message: 'Passwords do not match.', type: 'error' });
+    if (form.password.length < 6) {
+      setErrorMsg('Please use a password with at least 6 characters.');
+      return;
+    }
+    if (form.password !== form.confirmPassword) {
+      setErrorMsg('The two passwords do not match.');
       return;
     }
 
-    if (formData.password.length < 6) {
-      setToast({ message: 'Password must be at least 6 characters long.', type: 'error' });
-      return;
-    }
-
+    setLoading(true);
     try {
-      setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+      const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-          phone: formData.phone,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          password: form.password,
           role: 'citizen',
           department: null,
         }),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Registration failed. Please try again.');
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || 'Could not create your account. Please try again.');
       }
 
-      // Display floating success banner on the side
-      setToast({ message: 'Account created successfully! Redirecting...', type: 'success' });
-
-      // Delay navigation slightly so they can watch the progress indicator clear
-      setTimeout(() => {
-        navigate('/login');
-      }, 2000);
-
+      showToast('Account created! Please log in.', 'success');
+      navigate('/login');
     } catch (err) {
-      setToast({ message: err.message || "Couldn't connect. Please try again in a moment.", type: 'error' });
+      setErrorMsg(err.message || 'No connection. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
   };
 
+  const toggleBtn = (
+    <button
+      type="button"
+      onClick={() => setShowPassword((v) => !v)}
+      style={{
+        position: 'absolute',
+        right: '8px',
+        minHeight: '40px',
+        padding: '6px 12px',
+        background: 'var(--bg-subtle)',
+        border: '1px solid var(--border-color)',
+        borderRadius: '8px',
+        color: 'var(--text-main)',
+        fontSize: '15px',
+        fontWeight: 600,
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        cursor: 'pointer',
+      }}
+    >
+      {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+      <span>{showPassword ? 'Hide' : 'Show'}</span>
+    </button>
+  );
+
   return (
-    <div className="auth-page-container">
-      {/* Side popup alert overlay mount layer point */}
-      <Toast
-        message={toast.message}
-        type={toast.type}
-        onClose={() => setToast({ message: '', type: '' })}
-      />
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <AppNav />
 
-      <div className="auth-card">
-        <div className="auth-header">
-          <Link to="/" className="auth-logo-link">
-            <h1 className="auth-logo">CivicSense</h1>
-          </Link>
-          <p className="auth-subtitle">Join CivicSense to report issues and track fixes in your neighbourhood</p>
+      <main className="page-container fade-in" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        <div className="laptop-split-auth" style={{ width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <p style={{ fontSize: '16px', fontWeight: 700, color: 'var(--accent)' }}>{t.cityTag}</p>
+            <h1>{t.signupBtn}</h1>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              Takes less than a minute. Once signed up, you can report problems with a photo and
+              follow progress until they are fixed.
+            </p>
+          </div>
+
+          <Card style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            {errorMsg && (
+              <div
+                role="alert"
+                style={{
+                  padding: '14px',
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--danger-light)',
+                  color: 'var(--danger)',
+                  border: '1px solid #fca5a5',
+                  fontWeight: 600,
+                }}
+              >
+                {errorMsg}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <Input
+                label="Full name"
+                name="name"
+                required
+                autoComplete="name"
+                placeholder="Your name"
+                value={form.name}
+                onChange={update('name')}
+              />
+
+              <Input
+                label="Email address"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={form.email}
+                onChange={update('email')}
+              />
+
+              <Input
+                label="Phone number (optional)"
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                placeholder="10-digit mobile number"
+                value={form.phone}
+                onChange={update('phone')}
+              />
+
+              <Input
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                required
+                hint="Use at least 6 characters"
+                placeholder="Create a password"
+                value={form.password}
+                onChange={update('password')}
+                rightButton={toggleBtn}
+              />
+
+              <Input
+                label="Confirm password"
+                type={showPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                required
+                placeholder="Type your password again"
+                value={form.confirmPassword}
+                onChange={update('confirmPassword')}
+              />
+
+              <Button type="submit" fullWidth disabled={loading}>
+                <UserPlus size={20} aria-hidden="true" />
+                <span>{loading ? 'Creating account…' : t.signupBtn}</span>
+              </Button>
+            </form>
+
+            <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+              Already have an account?{' '}
+              <Link to="/login" style={{ fontWeight: 700 }}>
+                {t.loginBtn}
+              </Link>
+            </p>
+          </Card>
         </div>
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="form-group-item">
-            <label htmlFor="name">Full Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Enter your full name"
-              required
-            />
-          </div>
-
-
-
-          <div className="form-group-item">
-            <label htmlFor="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="name@example.com"
-              required
-            />
-          </div>
-
-          <div className="form-group-item">
-            <label htmlFor="phone">Phone Number</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="Enter 10-digit mobile number"
-              pattern="[0-9]{10}"
-              required
-            />
-          </div>
-
-          <div className="form-group-item">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Create a strong password"
-              required
-            />
-          </div>
-
-          <div className="form-group-item">
-            <label htmlFor="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              placeholder="Repeat your password"
-              required
-            />
-          </div>
-
-          <button type="submit" className="auth-submit-btn" disabled={loading}>
-            {loading ? 'Creating account…' : 'Create account'}
-          </button>
-        </form>
-
-        <div className="auth-footer-redirect">
-          <span>Already have an account? </span>
-          <Link to="/login" className="auth-redirect-link">Sign in</Link>
-        </div>
-      </div>
+      </main>
     </div>
   );
 };

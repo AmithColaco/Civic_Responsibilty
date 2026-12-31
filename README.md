@@ -3,11 +3,11 @@
 # 🏛️ CivicSense™ — Next-Gen Civic Grievance & Municipal Intelligence Platform
 
 [![Node.js](https://img.shields.io/badge/Node.js-v18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Microsoft SQL Server](https://img.shields.io/badge/MS%20SQL%20Server-2022-CC292B?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/sql-server)
 [![Google Gemini AI](https://img.shields.io/badge/Google%20Gemini-1.5%20Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
-[![Leaflet GIS](https://img.shields.io/badge/Leaflet-GIS%20Heatmaps-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Leaflet GIS](https://img.shields.io/badge/Leaflet-GIS%20Maps-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 [![CyberShield](https://img.shields.io/badge/Security-OWASP%20Hardened-8A2BE2?style=for-the-badge&logo=shield&logoColor=white)](#-defense-in-depth-security-architecture)
 [![Blockchain Ledger](https://img.shields.io/badge/Ledger-SHA--256%20Immutable-F7931A?style=for-the-badge&logo=blockchain.com&logoColor=white)](#-tamper-evident-blockchain-audit-ledger)
 [![Capacitor Native](https://img.shields.io/badge/Mobile-Android%20%7C%20iOS-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
@@ -411,24 +411,24 @@ erDiagram
 | `PATCH`| `/api/grievances/:id/status` | Officials | Updates ticket status (`Under Process`, `Resolved`), logging state transitions. |
 | `POST` | `/api/grievances/:id/verify` | Officials | Resolves issue with mandatory photographic "After" evidence and seals blockchain block. |
 | `POST` | `/api/grievances/:id/comments` | Officials | Appends department remark to complaint timeline. |
-| `GET` | `/api/grievances/:id/audit-chain`| Public | Returns the cryptographic SHA-256 blockchain verification proof for a ticket. |
+| `GET` | `/api/grievances/:id/blockchain-verify`| Public | Returns the cryptographic SHA-256 blockchain verification proof for a ticket. |
 | `GET` | `/api/public/complaints` | Public | High-speed parameterized query endpoint for global GIS map markers and heatmaps. |
 
 ---
 
-## 🗺️ Interactive Telemetry & GIS Heatmaps
+## 🗺️ Interactive Map, Citizen UX & Multilingual Support
 
-The frontend embeds Leaflet and `Leaflet.heat` for geospatial visualization:
-
-- **Density Heatmap**: Generates weighted Gaussian gradient kernels based on complaint frequency and severity density across Mangaluru.
-- **Dynamic Filtering**: Filter active pins by Department (MCC, MESCOM, Water Board, Health), Status (Registered, In Progress, Resolved), or Severity.
-- **Geolocated Focus**: Tap any ticket in your dashboard to animate the map directly to its GPS coordinate coordinates with custom status markers.
+- **Plain-Language, Layperson-First UI**: Built with a clean, high-contrast design system (`18px` base typography, `52px+` tap targets, zero gradients, and color+shape+word status chips: `Waiting`, `Being fixed`, `Fixed`).
+- **3-Step Guided Reporting**: Citizens snap or upload a photo (compressed client-side before upload), verify or tap-pick their spot on a lazy-loaded Leaflet map, and send in under a minute.
+- **26 Indian Languages & Regional Dialects**: Built-in language selector supporting English, Kannada (ಕನ್ನಡ), Tulu (ತುಳು), Konkani (ಕೊಂಕಣಿ), Beary (ಬ್ಯಾರಿ), Kodava (ಕೊಡವ), Hindi, Malayalam, Tamil, Telugu, Marathi, Bengali, Gujarati, Punjabi, Odia, Assamese, Urdu, and all 22 scheduled Indian languages.
+- **Distinct Phone & Laptop Layouts**: Mobile-first single-column layout with a 3-tab bottom bar (`Home`, `My reports`, `Nearby map`) on phones, and wide multi-column grids / split map views on laptops (`>= 900px`).
+- **Utilitarian Official & Admin Portal**: Live KPI cards (`New`, `Being fixed`, `Fixed this week`, `Overdue`), photo-thumbnail ticket table, contractor assignment, after-photo resolution proof, and Super Admin ward/official management.
 
 ---
 
 ## 📱 Mobile Portability (Android & iOS)
 
-CivicSense is natively wrapped using Capacitor 6:
+CivicSense is wrapped using Capacitor 8:
 
 ```bash
 # Step 1: Build the optimized React production bundle

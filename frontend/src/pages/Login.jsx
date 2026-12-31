@@ -1,128 +1,154 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Toast from '../components/Toast'; // Floating side alert handler
+import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { API_BASE_URL } from '../config';
-import './login.css';
+import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
+import AppNav from '../components/common/AppNav';
+import Card from '../components/ui/Card';
+import Input from '../components/ui/Input';
+import Button from '../components/ui/Button';
 
 const Login = () => {
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState({
-        email: '',
-        password: '',
-    });
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const { t } = useLanguage();
+  const { showToast } = useToast();
 
-    const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
-    // Manage dynamic side popup messages
-    const [toast, setToast] = useState({ message: '', type: '' });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
+    if (!email.trim() || !password) {
+      setErrorMsg('Please enter both your email and password.');
+      return;
+    }
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || 'That email or password did not match.');
+      }
 
-        try {
-            const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            });
+      login(data.token);
+      showToast('You are logged in.', 'success');
+      navigate('/dashboard');
+    } catch (err) {
+      setErrorMsg(err.message || 'We could not log you in. Please check your connection.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
-            const data = await response.json();
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <AppNav />
 
-            if (!response.ok) {
-                // Skips redirection if credentials or validation steps fail
-                throw new Error(data.message || 'Invalid email or password.');
-            }
+      <main className="page-container fade-in" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+        <div className="laptop-split-auth" style={{ width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <p style={{ fontSize: '16px', fontWeight: 700, color: 'var(--accent)' }}>{t.cityTag}</p>
+            <h1>{t.loginBtn}</h1>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              Sign in to report problems in your neighbourhood, see updates, and view nearby issues.
+            </p>
+          </div>
 
-            // ==========================================
-            // SUCCESSFUL VALIDATION & ROUTING PROTOCOL
-            // ==========================================
+          <Card style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            {errorMsg && (
+              <div
+                role="alert"
+                style={{
+                  padding: '14px',
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--danger-light)',
+                  color: 'var(--danger)',
+                  border: '1px solid #fca5a5',
+                  fontWeight: 600,
+                }}
+              >
+                {errorMsg}
+              </div>
+            )}
 
-            // 1. Store the valid session signature in browser app storage
-            localStorage.setItem('token', data.token);
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <Input
+                label="Email address"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
 
-            // 2. Trigger side-mounted confirmation toast alert
-            setToast({ message: "You're in! Taking you to your dashboard...", type: 'success' });
+              <Input
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                required
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                rightButton={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    style={{
+                      position: 'absolute',
+                      right: '8px',
+                      minHeight: '40px',
+                      padding: '6px 12px',
+                      background: 'var(--bg-subtle)',
+                      border: '1px solid var(--border-color)',
+                      borderRadius: '8px',
+                      color: 'var(--text-main)',
+                      fontSize: '15px',
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                    <span>{showPassword ? 'Hide' : 'Show'}</span>
+                  </button>
+                }
+              />
 
-            // 3. Gracefully slide into the dashboard control viewport
-            setTimeout(() => {
-                navigate('/dashboard');
-            }, 1500);
+              <Button type="submit" fullWidth disabled={loading}>
+                <LogIn size={20} aria-hidden="true" />
+                <span>{loading ? 'Logging in…' : t.loginBtn}</span>
+              </Button>
+            </form>
 
-        } catch (err) {
-            // Drop errors safely onto the side toast overlay layer
-            setToast({ message: err.message || 'Unable to reach the authentication server.', type: 'error' });
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    return (
-        <div className="auth-page-container">
-            {/* Pop-up container layer mounted dynamically inside the screen bounds */}
-            <Toast
-                message={toast.message}
-                type={toast.type}
-                onClose={() => setToast({ message: '', type: '' })}
-            />
-
-            <div className="auth-card">
-                <div className="auth-header">
-                    <Link to="/" className="auth-logo-link">
-                        <h1 className="auth-logo">CivicSense</h1>
-                    </Link>
-                    <p className="auth-subtitle">Welcome back — sign in to report or track issues in your area</p>
-                </div>
-
-                <form className="auth-form" onSubmit={handleSubmit}>
-                    <div className="form-group-item">
-                        <label htmlFor="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="name@example.com"
-                            required
-                        />
-                    </div>
-
-                    <div className="form-group-item">
-                        <label htmlFor="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            placeholder="Enter your password"
-                            required
-                        />
-                    </div>
-
-                    <button type="submit" className="auth-submit-btn" disabled={loading}>
-                        {loading ? 'Signing in…' : 'Sign in'}
-                    </button>
-                </form>
-
-                <div className="auth-footer-redirect">
-                    <span>Don't have an account yet? </span>
-                    <Link to="/register" className="auth-redirect-link">Create an account</Link>
-                </div>
-            </div>
+            <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+              New here?{' '}
+              <Link to="/register" style={{ fontWeight: 700 }}>
+                {t.signupBtn}
+              </Link>
+            </p>
+          </Card>
         </div>
-    );
+      </main>
+    </div>
+  );
 };
 
 export default Login;

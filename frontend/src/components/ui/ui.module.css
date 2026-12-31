@@ -1,0 +1,365 @@
+/* Buttons: >= 52px tall, clear contrast, icon + label */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color var(--transition), border-color var(--transition), opacity var(--transition);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnPrimary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+.btnPrimary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btnSecondary {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+.btnSecondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.btnDanger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+.btnDanger:hover:not(:disabled) {
+  background-color: var(--danger-hover);
+}
+
+.btnSmall {
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+/* Form Fields: visible labels, >= 48px inputs */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.fieldLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputControl,
+.selectControl {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.inputControlWithRight {
+  padding-right: 96px;
+}
+
+.inputControl:focus,
+.selectControl:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.inputControlError {
+  border-color: var(--danger);
+}
+
+.inputRightBtn {
+  position: absolute;
+  right: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.fieldError {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.fieldHint {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Card */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.cardClickable {
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.cardClickable:hover {
+  border-color: var(--accent);
+}
+
+/* Status Chip (Word + Color + Shape) */
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.statusWaiting {
+  background-color: var(--waiting-bg);
+  color: var(--waiting-text);
+  border-color: var(--waiting-border);
+}
+
+.statusFixing {
+  background-color: var(--fixing-bg);
+  color: var(--fixing-text);
+  border-color: var(--fixing-border);
+}
+
+.statusFixed {
+  background-color: var(--fixed-bg);
+  color: var(--fixed-text);
+  border-color: var(--fixed-border);
+}
+
+/* Toast (pops up from the top-right side) */
+.toastBox {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: min(400px, calc(100vw - 32px));
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+  animation: slideInRight 180ms ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .toastBox {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+.toastSuccess {
+  border-color: var(--fixed-border);
+  background-color: var(--fixed-bg);
+  color: var(--fixed-text);
+}
+
+.toastError {
+  border-color: #fca5a5;
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.toastClose {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.55);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: simpleFade 150ms ease;
+}
+
+.modalDialog {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modalBody {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modalCloseBtn {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Stepper */
+.stepperBar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stepperText {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stepperTrack {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.stepperFill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width var(--transition);
+}
+
+/* EmptyState */
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Spinner */
+.spinnerWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.spinnerCircle {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

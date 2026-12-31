@@ -1,7 +1,0 @@
-/* Register imports the shared auth styles from login.css */
-@import url('./login.css');
-
-/* Tighter gap for the 5-field form */
-.auth-form {
-  gap: 0.85rem;
-}
